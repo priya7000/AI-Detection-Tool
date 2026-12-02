@@ -114,4 +114,27 @@ if __name__ == "__main__":
     import os
     port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
+    @app.route('/admin')
+def admin():
+    if 'user_id' not in session:
+        return redirect('/login')
+    
+    # Sirf Admin ko allow karenge
+    # Apna email yahan daal de
+    import sqlite3
+    conn = sqlite3.connect('users.db')
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    try:
+        cur.execute("SELECT * FROM users")
+        users = cur.fetchall()
+    except:
+        users = []
+    conn.close()
+
+    html = "<h1>Admin Panel - Users List</h1><table border='1'><tr><th>ID</th><th>Name</th><th>Email</th></tr>"
+    for u in users:
+        html += f"<tr><td>{u[0]}</td><td>{u[1]}</td><td>{u[2]}</td></tr>"
+    html += "</table>"
+    return html
     
