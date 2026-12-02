@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html><head><title>Admin Dashboard</title>
+<style>*{font-family:'Segoe UI';} body{background:#f1f5f9; padding:20px;} table{width:100%; background:white; border-collapse:collapse; margin:15px 0;} th{background:#0f172a; color:white; padding:10px;} td{padding:10px; border-bottom:1px solid #ddd; font-size:14px;}</style>
+</head><body>
+<h2>🛡️ Admin Dashboard - All Data</h2>
+<h3>👤 All Users ({{ users|length }})</h3>
+<table><tr><th>ID</th><th>Name</th><th>Email</th><th>Password</th></tr>
+{% for u in users %}<tr><td>{{ u['id'] }}</td><td>{{ u['name'] }}</td><td>{{ u['email'] }}</td><td>{{ u['password'] }}</td></tr>{% endfor %}</table>
+<h3>🔍 All Scan History</h3>
+<table><tr><th>User</th><th>Link</th><th>Result</th><th>Date</th></tr>
+{% for h in history %}<tr><td>{{ h['user'] }}</td><td>{{ h['url'] }}</td><td>{{ h['result'] }}</td><td>{{ h['date'] }}</td></tr>{% endfor %}</table>
+<a href="/">Back to Home</a></body></html>
