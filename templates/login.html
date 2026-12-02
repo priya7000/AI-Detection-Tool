@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>PhishGuard - Secure Login</title>
+<style>
+*{margin:0; padding:0; font-family:'Segoe UI', Arial;}
+body{background:#0f172a; display:flex; justify-content:center; align-items:center; height:100vh;}
+.card{background:white; padding:40px; width:350px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.3); text-align:center;}
+.logo{font-size:40px;}
+h1{font-size:24px; margin:10px 0 5px;}
+p{color:#64748b; font-size:14px; margin-bottom:20px;}
+input{width:100%; padding:13px; margin:8px 0; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box; outline:none;}
+input:focus{border-color:#2563eb;}
+button{width:100%; padding:13px; background:#2563eb; color:white; border:none; border-radius:8px; font-weight:bold; font-size:16px; cursor:pointer; margin-top:10px;}
+button:hover{background:#1d4ed8;}
+a{color:#2563eb; text-decoration:none; font-size:14px;}
+.divider{margin:20px 0 10px; color:#94a3b8; font-size:13px;}
+</style></head>
+<body>
+<div class="card">
+<div class="logo">🛡️</div>
+<h1>Welcome Back</h1>
+<p>Login to PhishGuard Secure</p>
+<form action="/login" method="POST">
+<input type="email" name="email" placeholder="Email Address" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>LOGIN SECURELY →</button>
+</form>
+<div class="divider">Don't have an account?</div>
+<a href="/signup"><b>Create Free Account</b></a>
+<p style="margin-top:20px; font-size:12px;">🔒 100% Secure & Protected</p>
+</div>
+</body>
+</html>
